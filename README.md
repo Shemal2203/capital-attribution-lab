@@ -1,16 +1,21 @@
 # Capital Attribution & Displacement Lab
 
 [![CI](https://github.com/Shemal2203/capital-attribution-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Shemal2203/capital-attribution-lab/actions/workflows/ci.yml)
+[![Live Web Lab](https://img.shields.io/badge/Live%20Web%20Lab-shemal2203.github.io-38D39F?style=flat-square)](https://shemal2203.github.io/capital-attribution-lab/)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12%20Stdlib-306998?style=flat-square&logo=python&logoColor=white)
 ![Fixed Effects OLS](https://img.shields.io/badge/Attribution-Two--Way%20Fixed%20Effects-176A73?style=flat-square)
 ![License MIT](https://img.shields.io/badge/License-MIT-E5B45B?style=flat-square)
+
+> **Live Interactive Browser Lab:** [**Launch Capital Attribution & Displacement Lab →**](https://shemal2203.github.io/capital-attribution-lab/) *(zero-backend Vanilla HTML/CSS/JS app hosted on GitHub Pages)*
 
 > **Core Thesis:** *"The bottom 10% is not a replacement list."* — Companion computational model to [Dr.D Intelligence · Industry Series 02: Every Machine Must Earn Its Place](https://dr-danalytics.com/intelligence/every-machine-must-earn-its-place).
 
 Raw unit rankings confound product quality with location placement, and gross machine uplift overstates true return when neighboring units cannibalize demand. This pure-Python 3.12 engine solves **Two-Way (+ Period) Fixed Effects**, separates product vs. zone attribution into a **4-Quadrant Capital Decision Matrix**, applies the **6-Rung Proof Ladder**, and compares **Naive Bottom-10% Replacement** head-to-head against **Attributed Capital Allocation**.
 
 <p align="center">
-  <img src="./assets/attribution_quadrant_matrix.svg" alt="Two-Way Fixed-Effects Attribution and Capital ROI Comparison" width="100%" />
+  <a href="https://shemal2203.github.io/capital-attribution-lab/">
+    <img src="./assets/attribution_quadrant_matrix.svg" alt="Two-Way Fixed-Effects Attribution and Capital ROI Comparison" width="100%" />
+  </a>
 </p>
 
 ## The 8-Step Capital Decision Method
