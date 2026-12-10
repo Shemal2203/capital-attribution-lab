@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capital-attribution-lab"
+version = "1.0.0"
+description = "Product-vs-location two-way fixed-effects attribution, cannibalization/displacement modeling, Proof Ladder diagnostics, and capital allocation engine."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Shemal Dave, PhD, PMP", email = "shemal@dr-danalytics.com" }]
+dependencies = []
+
+[project.scripts]
+capital-lab = "capital_lab.economics:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
