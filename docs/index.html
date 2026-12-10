@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capital Attribution &amp; Floor Displacement Lab — Dr. Shemal Dave, PhD, PMP</title>
+  <meta
+    name="description"
+    content="Interactive Two-Way Fixed-Effects attribution lab separating title quality from zone placement across 120 gaming units with neighbor displacement netting and 6-Rung Proof Ladder ROI evaluation."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./index.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="suite-bar" aria-label="Dr.D Interactive Decision Suite">
+      <span class="suite-brand">DR.D INTERACTIVE SUITE</span>
+      <div class="suite-links">
+        <a class="suite-link" href="https://shemal2203.github.io/nucleus-governed-mcp/">01 · Governed MCP</a>
+        <a class="suite-link" href="https://shemal2203.github.io/multisite-holtwinters-anomaly/">02 · Holt-Winters</a>
+        <a class="suite-link" href="https://shemal2203.github.io/taguchi-doe-optimizer/">03 · Taguchi DOE</a>
+        <a class="suite-link is-current" href="https://shemal2203.github.io/capital-attribution-lab/" aria-current="page">04 · Capital Attribution</a>
+        <a class="suite-link" href="https://shemal2203.github.io/igaming-economy-simulator/">05 · iGaming Economy</a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">DR.D INTELLIGENCE · SERIES 02 INTERACTIVE MODEL</p>
+        <h1>Capital Attribution &amp; Floor Displacement Lab</h1>
+        <p class="subtitle">
+          Solve two-way fixed effects to separate product quality from zone traffic across 120 units — proving why naive bottom-10% replacements waste capex while low-cost relocations &amp; displacement netting drive +451.2% ROI.
+        </p>
+      </div>
+      <nav class="header-links" aria-label="Primary links">
+        <a class="nav-link" href="https://github.com/Shemal2203/capital-attribution-lab" target="_blank" rel="noopener">GitHub Source</a>
+        <a class="nav-link" href="https://dr-danalytics.com/intelligence/every-machine-must-earn-its-place" target="_blank" rel="noopener">Series 02 Monograph</a>
+        <a class="nav-link nav-link--accent" href="https://dr-danalytics.com/demo" target="_blank" rel="noopener">Nucleus Demo</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="control-strip" aria-label="Attribution Controls">
+        <div class="profile-bar">
+          <div class="profile-tabs" role="tablist" aria-label="Diagnostic Quadrant Filters">
+            <button type="button" class="profile-btn is-active" id="btn-quad-ALL" data-quad="ALL" role="tab" aria-selected="true">
+              All Units <small id="cnt-ALL">120</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-quad-RETAIN_EXPAND" data-quad="RETAIN_EXPAND" role="tab" aria-selected="false">
+              Retain &amp; Expand <small id="cnt-RETAIN_EXPAND">27</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-quad-MOVE_TEST" data-quad="MOVE_TEST" role="tab" aria-selected="false">
+              Move Test First <small id="cnt-MOVE_TEST">31</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-quad-RECONFIGURE_REPLACE" data-quad="RECONFIGURE_REPLACE" role="tab" aria-selected="false">
+              Reconfigure / Replace <small id="cnt-RECONFIGURE_REPLACE">33</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-quad-TEST_BEFORE_REPLACE" data-quad="TEST_BEFORE_REPLACE" role="tab" aria-selected="false">
+              Test Before Capital <small id="cnt-TEST_BEFORE_REPLACE">29</small>
+            </button>
+          </div>
+          <div class="action-group">
+            <button type="button" class="btn-secondary is-active" id="toggle-naive-btn">Highlight Naive Bottom Cut</button>
+            <button type="button" class="btn-secondary" id="reseed-btn">New Floor Seed (<span id="seed-label">2203</span>)</button>
+            <button type="button" class="btn-secondary" id="export-csv-btn">Export Floor Audit CSV</button>
+          </div>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="capex-slider">Replacement Cabinet Capex</label>
+              <span class="slider-val" id="capex-value">$18,936</span>
+            </div>
+            <input id="capex-slider" type="range" min="10000" max="28000" step="8" value="18936" />
+            <span class="slider-meta">Q2 2026 cabinet ASP benchmark</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="displacement-slider">Neighbor Displacement Rate (&delta;)</label>
+              <span class="slider-val" id="displacement-value">45%</span>
+            </div>
+            <input id="displacement-slider" type="range" min="0" max="75" step="5" value="45" />
+            <span class="slider-meta">Dense-bank cannibalization leakage</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="move-cost-slider">Low-Cost Move Trial Cost</label>
+              <span class="slider-val" id="move-cost-value">$1,200</span>
+            </div>
+            <input id="move-cost-slider" type="range" min="600" max="3000" step="100" value="1200" />
+            <span class="slider-meta" id="reconfig-cost-meta">Reconfig trial scales 1.33&times; ($1,600)</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="naive-cut-slider">Naive Cut Threshold (Bottom %)</label>
+              <span class="slider-val" id="naive-cut-value">Bottom 10%</span>
+            </div>
+            <input id="naive-cut-slider" type="range" min="5" max="20" step="5" value="10" />
+            <span class="slider-meta" id="naive-cut-meta">12 lowest raw-win units replaced</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-strip" aria-label="Capital Attribution Metrics">
+        <article class="kpi-card">
+          <div class="kpi-label">Attributed 1-Yr Capital ROI</div>
+          <div class="kpi-value kpi-value--emerald" id="kpi-attr-roi">—</div>
+          <div class="kpi-sub" id="kpi-attr-roi-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Capex Saved vs. Naive Cut</div>
+          <div class="kpi-value kpi-value--gold" id="kpi-capex-saved">—</div>
+          <div class="kpi-sub" id="kpi-capex-saved-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Net Yr-1 Gain (After Capex)</div>
+          <div class="kpi-value kpi-value--teal" id="kpi-net-gain">—</div>
+          <div class="kpi-sub" id="kpi-net-gain-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Fixed-Effects Recovery</div>
+          <div class="kpi-value" id="kpi-fe-recovery">—</div>
+          <div class="kpi-sub" id="kpi-fe-recovery-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Bottom-Cut Confounding Rate</div>
+          <div class="kpi-value kpi-value--coral" id="kpi-confound">—</div>
+          <div class="kpi-sub" id="kpi-confound-sub">—</div>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Attribution Scatter and Capital Economics">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">4-Quadrant Attribution Matrix (Title &alpha; vs. Zone &gamma;)</h2>
+              <p class="panel-sub">Click or hover any unit dot to inspect why raw rankings confound product &amp; location</p>
+            </div>
+          </div>
+          <div class="readout-bar" id="scatter-readout">
+            <span>Click a machine circle or table row to inspect fixed-effects attribution</span>
+            <span>—</span>
+          </div>
+          <div class="svg-wrap" id="scatter-svg-wrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background: #38d39f"></span>Retain &amp; Expand</span>
+            <span class="legend-item"><span class="swatch" style="background: #22c1c3"></span>Move Test First</span>
+            <span class="legend-item"><span class="swatch" style="background: #e5b45b"></span>Reconfigure / Replace</span>
+            <span class="legend-item"><span class="swatch" style="background: #f25f5c"></span>Test Before Replace</span>
+            <span class="legend-item"><span class="swatch swatch--ring"></span>Naive Bottom-Cut Target</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">52-Week Capital Economics &amp; Displacement Netting</h2>
+              <p class="panel-sub">Head-to-head cash flow comparison net of neighbor cannibalization (&delta;)</p>
+            </div>
+          </div>
+          <div class="readout-bar" id="economics-readout">
+            <span>Hover metric bars to inspect dollar deltas between Naive &amp; Proof Ladder</span>
+            <span>—</span>
+          </div>
+          <div class="svg-wrap" id="economics-svg-wrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background: #f25f5c"></span>Naive Bottom-X% Replacement</span>
+            <span class="legend-item"><span class="swatch" style="background: #38d39f"></span>Dr.D Attributed Decision Method</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="details-grid" aria-label="Unit Diagnostic Queue and 6-Rung Proof Ladder">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Floor Diagnostic &amp; Priority Action Table</h2>
+              <p class="panel-sub" id="table-subtitle">Showing all 120 units sorted by priority intervention score</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Unit</th>
+                  <th>Title</th>
+                  <th>Zone</th>
+                  <th class="num">Avg $/wk</th>
+                  <th class="num">Title <span style="text-transform:none">&alpha;</span></th>
+                  <th class="num">Zone <span style="text-transform:none">&gamma;</span></th>
+                  <th>Quadrant</th>
+                  <th>Action Flag</th>
+                </tr>
+              </thead>
+              <tbody id="unit-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel diagnosis-box">
+          <div>
+            <h2 class="panel-title">6-Rung Proof Ladder &amp; Machine Inspector</h2>
+            <p class="panel-sub">Granular evidence before authorizing replacement capital</p>
+          </div>
+          <h3 class="diagnosis-headline" id="inspector-headline">—</h3>
+          <p class="diagnosis-text" id="inspector-body">—</p>
+          <div class="diagnosis-facts" id="inspector-facts"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>Zero-dependency Browser Engine · Replicates Gauss-Seidel Two-Way Fixed Effects &amp; Proof Ladder economics in real time</div>
+      <div class="footer-links">
+        <a href="https://github.com/Shemal2203/capital-attribution-lab" target="_blank" rel="noopener">Repository &amp; Tests (16/16)</a>
+        <a href="https://dr-danalytics.com/intelligence/every-machine-must-earn-its-place" target="_blank" rel="noopener">Series 02 Research</a>
+        <a href="https://dr-danalytics.com/platform" target="_blank" rel="noopener">Dr.D Nucleus</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
