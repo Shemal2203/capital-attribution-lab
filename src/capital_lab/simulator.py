@@ -98,8 +98,9 @@ def simulate_floor(
     units: list[UnitSpec] = []
     for u_idx in range(n_units):
         z_idx = u_idx % n_zones
-        # Ensure strong & weak titles span weak & strong zones cleanly while creating rich mix
-        t_idx = (u_idx * 7 + z_idx * 3) % n_titles
+        slot = u_idx // n_zones
+        # Overlapping sliding window guarantees one fully connected bipartite graph across all zones & titles
+        t_idx = (slot + z_idx * 2) % n_titles
         tid = title_ids[t_idx]
         zid = zone_ids[z_idx]
         te = true_title_effects[tid]

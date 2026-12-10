@@ -32,8 +32,8 @@ def generate_attribution_svg(output_path: Path) -> dict:
 
     xs = [d.est_zone_effect for d in diags]
     ys = [d.est_title_effect for d in diags]
-    x_bound = max(abs(min(xs)), abs(max(xs))) * 1.15
-    y_bound = max(abs(min(ys)), abs(max(ys))) * 1.15
+    x_bound = max(abs(min(xs)), abs(max(xs))) * 1.32
+    y_bound = max(abs(min(ys)), abs(max(ys))) * 1.35
 
     # Left panel scatter coordinates
     px0, py0, pw, ph = 64, 122, 392, 214
@@ -75,11 +75,6 @@ def generate_attribution_svg(output_path: Path) -> dict:
         f'  <rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" fill="none" stroke="#1D3251" stroke-width="1"/>',
         f'  <line x1="{cx0:.1f}" y1="{py0}" x2="{cx0:.1f}" y2="{py0 + ph}" stroke="#4E6A8F" stroke-width="1" stroke-dasharray="4,3"/>',
         f'  <line x1="{px0}" y1="{cy0:.1f}" x2="{px0 + pw}" y2="{cy0:.1f}" stroke="#4E6A8F" stroke-width="1" stroke-dasharray="4,3"/>',
-        # Quadrant corner labels
-        f'  <text x="{px0 + 8}" y="{py0 + 15}" fill="#22C1C3" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">MOVE / TEST ({sim.quadrant_counts["MOVE_TEST"]})</text>',
-        f'  <text x="{px0 + pw - 8}" y="{py0 + 15}" text-anchor="end" fill="#38D39F" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">RETAIN / EXPAND ({sim.quadrant_counts["RETAIN_EXPAND"]})</text>',
-        f'  <text x="{px0 + 8}" y="{py0 + ph - 8}" fill="#F25F5C" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">TEST FIRST ({sim.quadrant_counts["TEST_BEFORE_REPLACE"]})</text>',
-        f'  <text x="{px0 + pw - 8}" y="{py0 + ph - 8}" text-anchor="end" fill="#E5B45B" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">RECONFIG / REPLACE ({sim.quadrant_counts["RECONFIGURE_REPLACE"]})</text>',
         # Axis end labels
         f'  <text x="{px0}" y="{py0 + ph + 14}" fill="#6F86A6" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9">Weak Zone (-${x_bound:.0f})</text>',
         f'  <text x="{px0 + pw}" y="{py0 + ph + 14}" text-anchor="end" fill="#6F86A6" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9">Strong Zone (+${x_bound:.0f})</text>',
@@ -87,12 +82,24 @@ def generate_attribution_svg(output_path: Path) -> dict:
         f'  <text x="{px0 - 6}" y="{py0 + ph}" text-anchor="end" fill="#6F86A6" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9">-${y_bound:.0f}</text>',
     ]
 
-    # Plot all 120 units (jitter tiny deterministic pixel offset only by unit index modulo? No, plot exact coordinates!)
-    for d in diags:
-        cx = sx(d.est_zone_effect)
+    # Plot all 120 units first so corner pills sit cleanly above any edge points
+    for idx, d in enumerate(diags):
+        cx = sx(d.est_zone_effect) + ((idx % 3) - 1) * 1.4
         cy = sy(d.est_title_effect)
         col = QUAD_COLORS[d.quadrant]
-        lines.append(f'  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.4" fill="{col}" opacity="0.86" stroke="#0B1628" stroke-width="0.7"/>')
+        lines.append(f'  <circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.3" fill="{col}" opacity="0.86" stroke="#0B1628" stroke-width="0.7"/>')
+
+    # Corner labels with dark backing pills
+    lines.extend([
+        f'  <rect x="{px0 + 5}" y="{py0 + 4}" width="108" height="16" rx="3" fill="#0B1628" opacity="0.92"/>',
+        f'  <text x="{px0 + 10}" y="{py0 + 15}" fill="#22C1C3" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">MOVE / TEST ({sim.quadrant_counts["MOVE_TEST"]})</text>',
+        f'  <rect x="{px0 + pw - 134}" y="{py0 + 4}" width="129" height="16" rx="3" fill="#0B1628" opacity="0.92"/>',
+        f'  <text x="{px0 + pw - 10}" y="{py0 + 15}" text-anchor="end" fill="#38D39F" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">RETAIN / EXPAND ({sim.quadrant_counts["RETAIN_EXPAND"]})</text>',
+        f'  <rect x="{px0 + 5}" y="{py0 + ph - 20}" width="102" height="16" rx="3" fill="#0B1628" opacity="0.92"/>',
+        f'  <text x="{px0 + 10}" y="{py0 + ph - 9}" fill="#F25F5C" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">TEST FIRST ({sim.quadrant_counts["TEST_BEFORE_REPLACE"]})</text>',
+        f'  <rect x="{px0 + pw - 144}" y="{py0 + ph - 20}" width="139" height="16" rx="3" fill="#0B1628" opacity="0.92"/>',
+        f'  <text x="{px0 + pw - 10}" y="{py0 + ph - 9}" text-anchor="end" fill="#E5B45B" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">RECONFIG / REPLACE ({sim.quadrant_counts["RECONFIGURE_REPLACE"]})</text>',
+    ])
 
     # Legend strip at bottom of left panel
     lines.extend([

@@ -30,19 +30,19 @@ flowchart LR
 
 Generated directly from [`scripts/generate_assets.py`](scripts/generate_assets.py) with Q2 2026 cabinet capex benchmark (`$18,936`) and neighbor displacement rate $\delta = 45\%$:
 
-- **Two-Way Fixed-Effects Recovery:** Title effect correlation **$r = 0.972$**, Zone effect correlation **$r = 0.968$** (solver convergence `< 1e-8`).
-- **4-Quadrant Breakdown:** `RETAIN_EXPAND` (`28`) · `MOVE_TEST` (`28`) · `RECONFIGURE_REPLACE` (`32`) · `TEST_BEFORE_REPLACE` (`32`).
+- **Two-Way Fixed-Effects Recovery:** Title effect correlation **$r = 0.9999$**, Zone effect correlation **$r = 0.9999$** (solver convergence `< 1e-8`).
+- **4-Quadrant Breakdown:** `RETAIN_EXPAND` (`27`) · `MOVE_TEST` (`31`) · `RECONFIGURE_REPLACE` (`33`) · `TEST_BEFORE_REPLACE` (`29`).
 
 | Metric (52-Week Post-Decision Horizon) | Naive Bottom-10% Replacement | Attributed Decision Method (Proof Ladder) | Delta |
 | :--- | ---: | ---: | ---: |
 | **Units Intervened** | 12 (all blind replacements) | 16 (moves + math reconfigs) | +4 units covered |
 | **Capex Deployed** | $227,232.00 | **$21,600.00** | **-$205,632.00 saved** |
-| **Gross Machine Uplift / yr** | $274,440.75 | $193,296.01 | -$81,144.74 |
-| **Displacement Leakage (45%)** | -$123,498.34 | -$86,983.20 | +$36,515.14 avoided |
-| **Net Floor Contribution / yr** | $150,942.41 | $106,312.80 | 70.4% of gross-capex net lift |
-| **Net Year-1 Gain After Capex** | -$76,289.59 | **+$84,712.80** | **+$161,002.39** |
-| **1-Year Capital ROI** | **-33.6%** | **+392.2%** | **+425.8 percentage pts** |
-| **Payback Period** | 78.3 weeks | **10.6 weeks** | **7.4× faster** |
+| **Gross Machine Uplift / yr** | $262,850.57 | $216,490.71 | -$46,359.86 |
+| **Displacement Leakage (45%)** | -$118,282.76 | -$97,420.82 | +$20,861.94 avoided |
+| **Net Floor Contribution / yr** | $144,567.81 | $119,069.89 | 82.4% of gross-capex net lift |
+| **Net Year-1 Gain After Capex** | -$82,664.19 | **+$97,469.89** | **+$180,134.08** |
+| **1-Year Capital ROI** | **-36.4%** | **+451.2%** | **+487.6 percentage pts** |
+| **Payback Period** | 81.7 weeks | **9.4 weeks** | **8.7× faster** |
 
 ## Quick Start
 
